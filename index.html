@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh ;
+            overflow: hidden;
+           
+           
+        }
+        .card{
+            background-color: white;
+            height: 400px;
+            width: 500px;
+            align-self: center;
+            display: flex;
+            border: 5px solid yellow;
+            border-radius: 10px;
+            background-color: lime;
+             flex-direction: column;
+             justify-content: center;
+             align-items: center;
+             font-size: 1.59rem;
+        }
+        #passkey{
+           width: 400px;
+           /* height: 60px; */
+           margin-top: -40px;
+           border-radius:8px;
+           font-weight: 600;
+           font-size: 2rem;
+           background-color: white;
+           color: black;
+           text-align: center;
+           padding: 10px;
+           border: 2px solid black;
+        }
+        #button{
+       height: 50px;
+       width: 300px;
+       margin: 50px;
+       border-radius: 15px;
+       background-color: rgb(129, 106, 255);
+       font-size: 1rem;
+       font-weight: 600;
+       color: white;
+        }
+    </style>
+</head>
+<body>
+   <div class="card">
+<h1>Password Generator</h1>
+<br><br>
+<!-- <input name ="passkey"> -->
+   
+<div id="passkey" >Click Generate Button </div>
+
+
+<button id="button" onclick="GntPass()">Generate Password</button>
+
+
+</div> 
+
+
+
+    <script>
+        function GntPass(){
+        var cherBox = ["x","y","Z",1,2,3,4,5,"A","B","C","!","@","%"]
+        var cherBox2 =[ "?","/", "a","b","c",6,7,8,9,"#","&","*" ]
+
+    
+
+        var  passWord = ''
+        var passWord2 = ''
+        // console.log(cherBox.length)
+        // console.log(cherBox2.length)
+        for(var i = 1; i<=6; i++){
+           
+          
+          
+
+
+
+             var rdmNum = Math.floor(Math.random() * cherBox.length)
+           passWord = passWord + cherBox[rdmNum]
+           passWord2 = passWord2 + cherBox2[Math.floor(Math.random()* cherBox2.length)]
+
+
+// console.log(rdmNum)
+        }
+        var mainPasword = passWord+passWord2
+       var PassKey = document.getElementById('passkey')
+       
+ PassKey.innerHTML = mainPasword
+
+
+ console.log(mainPasword)
+}
+
+
+
+    </script>
+</body>
+</html>
